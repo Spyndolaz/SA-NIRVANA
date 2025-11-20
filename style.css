@@ -1,0 +1,201 @@
+:root{
+  --bg: #0f0f0f;
+  --text: #f2f2f2;
+  --muted: rgba(255,255,255,0.75);
+  --gap: 28px;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.site-header{
+  height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 24px;
+  background: rgba(0,0,0,0.45);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.site-header .logo{
+  font-weight:700;
+  letter-spacing:2px;
+}
+.site-header .nav a{
+  color:var(--muted);
+  margin-left:18px;
+  text-decoration:none;
+}
+.site-header .nav a.active{ color: var(--text); }
+
+.carrossel-area{
+  display:flex;
+  gap: var(--gap);
+  align-items:stretch;
+  padding: 40px;
+  position:relative;
+}
+
+/* capas */
+.carrossel-left{
+  width:30%;
+  min-width:280px;
+  background: rgba(255,255,255,0.02);
+  border-radius:8px;
+  padding: 18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* container interno do carrossel */
+.carrossel{
+  width:100%;
+  height:100%;
+  position:relative;
+  overflow:hidden;
+}
+
+/* slides empilhados */
+.slide{
+  position:absolute;
+  inset:0;
+  display:flex;
+  gap:16px;
+  align-items:center;
+  justify-content:flex-start;
+  padding:10px;
+  opacity:0;
+  pointer-events:none;
+  transform: translateX(20px);
+  transition: all 360ms ease;
+}
+
+.slide.active{
+  opacity:1;
+  pointer-events:auto;
+  transform: translateX(0);
+}
+
+.capa{
+  width:42%;
+  max-width:160px;
+  height:auto;
+  border-radius:6px;
+  object-fit:cover;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.info{
+  padding-left: 12px;
+  color:var(--text);
+}
+.album-title{
+  font-size:1.6rem;
+  margin:0 0 6px 0;
+}
+.album-ano{
+  margin:0 0 8px 0;
+  color:var(--muted);
+}
+.album-infos{ margin:0; color: rgba(255,255,255,0.7); font-size:0.95rem; }
+
+/* area das musicas */
+.carrossel-right{
+  width:70%;
+  padding: 28px;
+  border-radius:8px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+  min-height:240px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:flex-start;
+}
+
+.musicas-wrapper{
+  width:100%;
+}
+#painel-titulo{
+  margin:0 0 14px 0;
+  font-size:2rem;
+  color:var(--text);
+}
+#lista-faixas{
+  margin:0;
+  padding-left:18px;
+  color:var(--muted);
+}
+#lista-faixas li{
+  padding:6px 0;
+  border-bottom: 1px dashed rgba(255,255,255,0.03);
+}
+
+/* flechinhas  */
+.nav-arrow{
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width:56px;
+  height:56px;
+  border-radius: 999px;
+  border:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  backdrop-filter: blur(4px);
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  cursor:pointer;
+  transition: background 180ms ease, transform 120ms ease;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+.nav-arrow:hover{ transform: translateY(-50%) scale(1.03); background: rgba(255,255,255,0.09); }
+
+/* posição das flechinhas */
+.nav-prev{ left: 22px; }
+.nav-next{ right: 22px; }
+
+/* notinhas */
+.nota{
+  margin-top:18px;
+  color: rgba(255,255,255,0.55);
+  font-size:0.95rem;
+}
+
+/* responsividade */
+@media (max-width:980px){
+  .carrossel-area{ flex-direction:column; padding:20px; }
+  .carrossel-left, .carrossel-right{ width:100%; }
+  .carrossel-left{ order:2; }
+  .carrossel-right{ order:1; }
+  .nav-arrow{ display:none; }
+}
+.nav-aux {
+  position: absolute; 
+  top: 20px;           
+  right: 60px;         
+  display: flex;
+  gap: 50px;          
+  z-index: 100;        
+}
+
+.nav-aux a {
+  color: white;       
+  font-size: 20px;     
+  font-weight: bold;
+  text-decoration: none;
+   
+}
+
+.nav-aux a:hover {
+  color: #FFEB3B;      
+}

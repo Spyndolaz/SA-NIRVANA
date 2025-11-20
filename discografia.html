@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Discografia - Carrossel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav-aux">
+  <a href="index.html">Início</a>
+  <a href="historia.html">História</a>
+</nav>
+
+  <main class="discografia-wrapper">
+    <nav class="nav-aux">
+  <a href="index.html">Início</a>
+  <a href="historia.html">História</a>
+</nav>
+
+    </header>
+
+    <section class="carrossel-area">
+
+      <div class="carrossel-left">
+        <div class="carrossel" id="carrossel">
+
+          <!-- BLEACH -->
+          <div class="slide" data-album="bleach"
+               data-primary="#000000" data-accent="#FFFFFF"
+               data-bg="#000000">
+            <img src="https://picfiles.alphacoders.com/609/thumb-1920-609397.jpg" alt="Bleach (1989) - capa" class="capa">
+            <div class="info">
+              <h2 class="album-title">Bleach</h2>
+              <p class="album-ano">1989</p>
+              <p class="album-infos">Rock · Grunge </p>
+            </div>
+          </div>
+
+          <!-- NEVERMIND -->
+          <div class="slide" data-album="nevermind"
+               data-primary="#4CB5E8" data-accent="#062433"
+               data-bg="#0a3d62">
+            <img src="https://i.pinimg.com/1200x/74/c7/93/74c793fee053c1fd472b3f20d461ba67.jpg" alt="Nevermind (1991) - capa" class="capa">
+            <div class="info">
+              <h2 class="album-title">Nevermind</h2>
+              <p class="album-ano">1991</p>
+              <p class="album-infos">Rock · Grunge</p>
+            </div>
+          </div>
+
+          <!-- IN UTERO -->
+          <div class="slide" data-album="in-utero"
+               data-primary="#E7D39F" data-accent="#7A3028"
+               data-bg="#2a1c1c">
+            <img src="https://i.pinimg.com/736x/29/dc/7d/29dc7d19d576e0736fd971300a002471.jpg" alt="In Utero (1993) - capa" class="capa">
+            <div class="info">
+              <h2 class="album-title">In Utero</h2>
+              <p class="album-ano">1993</p>
+              <p class="album-infos">Rock · Grunge</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- LISTA (direita 70%) -->
+      <div class="carrossel-right" id="painel-musicas">
+
+        <div class="musicas-wrapper">
+          <h3 id="painel-titulo">Bleach — Faixas</h3>
+
+          <ul id="lista-faixas">
+            <li>Blew</li>
+            <li>Floyd the Barber</li>
+            <li>About a Girl</li>
+            <li>School</li>
+            <li>Love Buzz</li>
+            <li>Paper Cuts</li>
+            <li>Negative Creep</li>
+            <li>Scoff</li>
+            <li>Swap Meet</li>
+            <li>Mr. Moustache</li>
+            <li>Sifting</li>
+          </ul>
+
+          <p class="nota">Use as setas para navegar entre os albúns.</p>
+        </div>
+      </div>
+
+      <!-- Setas fixas/translúcidas -->
+      <button class="nav-arrow nav-prev" id="prevBtn" aria-label="Anterior">‹</button>
+      <button class="nav-arrow nav-next" id="nextBtn" aria-label="Próximo">›</button>
+
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
